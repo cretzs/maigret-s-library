@@ -2,10 +2,15 @@ import { useState, useMemo } from "react";
 import Header from "@/components/Header";
 import FilterTabs from "@/components/FilterTabs";
 import BookGrid from "@/components/BookGrid";
+import TipButton from "@/components/TipButton";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
+import AdminKeyDialog from "@/components/AdminKeyDialog";
 import { maigretBooks, maigretShortStories } from "@/data/maigretBooks";
+import { useLocale } from "@/contexts/LocaleContext";
 
 const Index = () => {
   const [activeFilter, setActiveFilter] = useState("all");
+  const { t } = useLocale();
 
   const filteredBooks = useMemo(() => {
     if (activeFilter === "stories") {
@@ -39,9 +44,14 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       <main className="min-h-screen">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 py-12 lg:py-16">
+          {/* Top Controls */}
+          <div className="flex justify-end gap-4 mb-8 opacity-0 animate-fade-in" style={{ animationDelay: '0ms', animationFillMode: 'forwards' }}>
+            <AdminKeyDialog />
+            <LanguageSwitcher />
+          </div>
+
           <Header />
 
-          {/* Filter Tabs */}
           <div className="opacity-0 animate-fade-in" style={{ animationDelay: '200ms', animationFillMode: 'forwards' }}>
             <FilterTabs 
               activeFilter={activeFilter}
@@ -49,21 +59,19 @@ const Index = () => {
             />
           </div>
 
-          {/* Book Count */}
           <p className="text-muted-foreground text-sm mb-8 opacity-0 animate-fade-in" style={{ animationDelay: '250ms', animationFillMode: 'forwards' }}>
-            {bookCount} {activeFilter === "stories" ? "short stories" : "novels"}
+            {bookCount} {activeFilter === "stories" ? t('filter.shortStories') : t('filter.novels')}
           </p>
 
-          {/* Book Grid */}
           <BookGrid books={filteredBooks} />
 
-          {/* Footer */}
           <footer className="mt-20 pt-10 border-t border-border">
-            <p className="text-muted-foreground text-sm">
-              Inspector Maigret is a fictional French detective created by writer Georges Simenon.
+            <TipButton paypalUsername="yourusername" />
+            <p className="text-muted-foreground text-sm text-center mt-8">
+              {t('footer.description')}
             </p>
-            <p className="text-muted-foreground/60 text-xs mt-2">
-              © {new Date().getFullYear()} — A collection of Maigret novels
+            <p className="text-muted-foreground/60 text-xs mt-2 text-center">
+              © {new Date().getFullYear()} — {t('footer.copyright')}
             </p>
           </footer>
         </div>
