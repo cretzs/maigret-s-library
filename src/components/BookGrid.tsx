@@ -21,11 +21,14 @@ const BookGrid = ({ books }: BookGridProps) => {
       {books.map((book, index) => (
         <BookCard
           key={book.id}
+          id={book.id}
           titleEn={book.titleEn}
           titleFr={book.titleFr}
+          titleIt={book.titleIt}
           year={book.year}
-          publisher={book.publisher}
           index={index}
+          coverImage={book.coverImage}
+          rating={book.rating}
         />
       ))}
     </div>

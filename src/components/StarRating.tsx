@@ -6,11 +6,12 @@ interface StarRatingProps {
   bookId: string;
   size?: 'sm' | 'md' | 'lg';
   showEmpty?: boolean;
+  defaultRating?: number;
 }
 
-const StarRating = ({ bookId, size = 'md', showEmpty = true }: StarRatingProps) => {
+const StarRating = ({ bookId, size = 'md', showEmpty = true, defaultRating }: StarRatingProps) => {
   const { isAdmin, getRating, setRating } = useRating();
-  const rating = getRating(bookId);
+  const rating = getRating(bookId, defaultRating);
 
   const sizeClasses = {
     sm: 'w-3 h-3',

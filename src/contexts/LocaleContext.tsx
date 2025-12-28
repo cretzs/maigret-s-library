@@ -11,9 +11,10 @@ interface LocaleContextType {
 const translations: Record<Locale, Record<string, string>> = {
   en: {
     // Header
-    'site.title': 'Inspector Maigret',
+    'site.title': 'Maigret',
     'site.subtitle': 'The Complete Collection',
     'site.description': 'All novels and short stories featuring Georges Simenon\'s legendary detective',
+    'header.description': 'The complete collection of novels featuring the legendary Parisian detective, created by Georges Simenon. 75 novels and 13 short stories published between 1931 and 1972.',
     
     // Filters
     'filter.all': 'All',
@@ -37,16 +38,17 @@ const translations: Record<Locale, Record<string, string>> = {
     'rating.invalidKey': 'Invalid key',
     
     // Footer
-    'footer.description': 'Inspector Maigret is a fictional French detective created by writer Georges Simenon.',
+    'footer.description': 'Maigret is a fictional French detective created by writer Georges Simenon.',
     'footer.copyright': 'A collection of Maigret novels',
     'footer.tipJar': 'Support this project',
     'footer.tipButton': 'Buy me a coffee',
   },
   it: {
     // Header
-    'site.title': 'Commissario Maigret',
+    'site.title': 'Maigret',
     'site.subtitle': 'La Collezione Completa',
     'site.description': 'Tutti i romanzi e i racconti con il leggendario detective di Georges Simenon',
+    'header.description': 'La collezione completa di romanzi con il leggendario detective parigino, creato da Georges Simenon. 75 romanzi e 13 racconti pubblicati tra il 1931 e il 1972.',
     
     // Filters
     'filter.all': 'Tutti',
@@ -70,7 +72,7 @@ const translations: Record<Locale, Record<string, string>> = {
     'rating.invalidKey': 'Chiave non valida',
     
     // Footer
-    'footer.description': 'Il commissario Maigret è un detective immaginario francese creato dallo scrittore Georges Simenon.',
+    'footer.description': 'Maigret è un detective immaginario francese creato dallo scrittore Georges Simenon.',
     'footer.copyright': 'Una collezione di romanzi di Maigret',
     'footer.tipJar': 'Supporta questo progetto',
     'footer.tipButton': 'Offrimi un caffè',

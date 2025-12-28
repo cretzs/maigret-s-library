@@ -6,7 +6,7 @@ interface RatingContextType {
   unlockAdmin: (key: string) => boolean;
   lockAdmin: () => void;
   setRating: (bookId: string, rating: number) => void;
-  getRating: (bookId: string) => number;
+  getRating: (bookId: string, defaultRating?: number) => number;
 }
 
 const ADMIN_KEY = 'maigret2024'; // The secret key for admin access
@@ -59,8 +59,8 @@ export const RatingProvider = ({ children }: { children: ReactNode }) => {
     localStorage.setItem(RATINGS_STORAGE_KEY, JSON.stringify(newRatings));
   };
 
-  const getRating = (bookId: string): number => {
-    return ratings[bookId] || 0;
+  const getRating = (bookId: string, defaultRating?: number): number => {
+    return ratings[bookId] ?? defaultRating ?? 0;
   };
 
   return (

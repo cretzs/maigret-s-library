@@ -1,73 +1,99 @@
-# Welcome to your Lovable project
+# Maigret Library
 
-## Project info
+A complete digital collection of Inspector Maigret novels and short stories by Georges Simenon.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## About
 
-## How can I edit this code?
+This project showcases the complete works of Georges Simenon's legendary detective, Inspector Maigret. The collection includes 75 novels and 13 short stories published between 1931 and 1972.
 
-There are several ways of editing your application.
+## Features
 
-**Use Lovable**
+- **Complete Collection**: Browse all 88 Maigret works (75 novels + 13 short stories)
+- **Bilingual Support**: English and Italian translations
+- **Book Details**: Synopses, publication dates, and ratings
+- **Book Covers**: High-quality cover images for each book
+- **Responsive Design**: Optimized for all devices
+- **SEO Optimized**: Fully optimized for search engines and AI
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+## Technologies
 
-Changes made via Lovable will be committed automatically to this repo.
+- **Vite** - Build tool and dev server
+- **React** - UI framework
+- **TypeScript** - Type safety
+- **Tailwind CSS** - Styling
+- **shadcn/ui** - UI components
+- **React Router** - Navigation
+- **lazysizes** - Image lazy loading
 
-**Use your preferred IDE**
+## Getting Started
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+### Prerequisites
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+- Node.js (v18 or higher)
+- npm or yarn
 
-Follow these steps:
+### Installation
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+```bash
+# Clone the repository
+git clone <repository-url>
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+# Navigate to the project directory
+cd maigret-s-library
 
-# Step 3: Install the necessary dependencies.
-npm i
+# Install dependencies
+npm install
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# Start the development server
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+The application will be available at `http://localhost:8080`
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+### Building for Production
 
-**Use GitHub Codespaces**
+```bash
+# Build the project
+npm run build
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+# Preview the production build
+npm run preview
+```
 
-## What technologies are used for this project?
+## Scripts
 
-This project is built with:
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run preview` - Preview production build
+- `npm run lint` - Run ESLint
+- `npm run download-covers` - Download book covers from APIs
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## Project Structure
 
-## How can I deploy this project?
+```
+maigret-s-library/
+├── public/
+│   ├── covers/          # Book cover images
+│   ├── favicon.svg      # Site favicon
+│   └── robots.txt       # SEO robots file
+├── src/
+│   ├── components/      # React components
+│   ├── contexts/        # React contexts
+│   ├── data/            # Book data
+│   ├── pages/           # Page components
+│   └── lib/             # Utility functions
+└── scripts/             # Utility scripts
+```
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+## Contributing
 
-## Can I connect a custom domain to my Lovable project?
+Contributions are welcome! Please feel free to submit a Pull Request.
 
-Yes, you can!
+## License
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+This project is for educational and personal use. All book content is the property of Georges Simenon's estate.
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+## Acknowledgments
+
+- Georges Simenon for creating the Maigret series
+- Open Library and Google Books APIs for cover images
