@@ -1,5 +1,3 @@
-import { Star } from "lucide-react";
-
 interface FilterTabsProps {
   activeFilter: string;
   onFilterChange: (filter: string) => void;
@@ -7,12 +5,13 @@ interface FilterTabsProps {
 
 const FilterTabs = ({ activeFilter, onFilterChange }: FilterTabsProps) => {
   const filters = [
-    { id: "all", label: "Tous les romans" },
+    { id: "all", label: "All Novels" },
     { id: "1930s", label: "1930s" },
     { id: "1940s", label: "1940s" },
     { id: "1950s", label: "1950s" },
     { id: "1960s", label: "1960s" },
-    { id: "favorites", label: "Favoris", icon: Star },
+    { id: "1970s", label: "1970s" },
+    { id: "stories", label: "Short Stories" },
   ];
 
   return (
@@ -27,7 +26,6 @@ const FilterTabs = ({ activeFilter, onFilterChange }: FilterTabsProps) => {
               isActive ? "filter-tab-active" : "filter-tab-inactive"
             }`}
           >
-            {filter.icon && <Star className="w-3 h-3 mr-2 inline-block" />}
             {filter.label}
           </button>
         );

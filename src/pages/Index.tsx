@@ -1,49 +1,45 @@
 import { useState, useMemo } from "react";
-import Sidebar from "@/components/Sidebar";
+import Header from "@/components/Header";
 import FilterTabs from "@/components/FilterTabs";
 import BookGrid from "@/components/BookGrid";
-import { placeholderBooks } from "@/data/placeholderBooks";
+import { maigretBooks, maigretShortStories } from "@/data/maigretBooks";
 
 const Index = () => {
-  const [activeSection, setActiveSection] = useState("books");
   const [activeFilter, setActiveFilter] = useState("all");
 
   const filteredBooks = useMemo(() => {
-    let books = placeholderBooks;
-
-    if (activeSection === "favorites") {
-      books = books.filter(book => book.isFavorite);
+    if (activeFilter === "stories") {
+      return maigretShortStories;
     }
 
-    if (activeFilter === "favorites") {
-      books = books.filter(book => book.isFavorite);
-    } else if (activeFilter !== "all") {
-      books = books.filter(book => book.decade === activeFilter);
+    let books = maigretBooks;
+
+    if (activeFilter === "1930s") {
+      books = books.filter(book => book.year >= 1930 && book.year < 1940);
+    } else if (activeFilter === "1940s") {
+      books = books.filter(book => book.year >= 1940 && book.year < 1950);
+    } else if (activeFilter === "1950s") {
+      books = books.filter(book => book.year >= 1950 && book.year < 1960);
+    } else if (activeFilter === "1960s") {
+      books = books.filter(book => book.year >= 1960 && book.year < 1970);
+    } else if (activeFilter === "1970s") {
+      books = books.filter(book => book.year >= 1970 && book.year < 1980);
     }
 
     return books;
-  }, [activeSection, activeFilter]);
+  }, [activeFilter]);
+
+  const bookCount = activeFilter === "stories" 
+    ? maigretShortStories.length 
+    : activeFilter === "all" 
+      ? maigretBooks.length 
+      : filteredBooks.length;
 
   return (
     <div className="min-h-screen bg-background">
-      <Sidebar 
-        activeSection={activeSection} 
-        onSectionChange={setActiveSection} 
-      />
-
-      {/* Main Content */}
-      <main className="ml-16 lg:ml-20 min-h-screen">
-        <div className="px-8 lg:px-16 py-10">
-          {/* Header */}
-          <header className="mb-12 opacity-0 animate-fade-in" style={{ animationDelay: '100ms', animationFillMode: 'forwards' }}>
-            <h1 className="font-display text-4xl lg:text-5xl font-medium text-foreground mb-4">
-              Commissaire Maigret
-            </h1>
-            <p className="text-muted-foreground text-lg max-w-2xl">
-              La collection complète des enquêtes du célèbre commissaire parisien, 
-              créé par <span className="text-primary">Georges Simenon</span>.
-            </p>
-          </header>
+      <main className="min-h-screen">
+        <div className="max-w-7xl mx-auto px-6 lg:px-12 py-12 lg:py-16">
+          <Header />
 
           {/* Filter Tabs */}
           <div className="opacity-0 animate-fade-in" style={{ animationDelay: '200ms', animationFillMode: 'forwards' }}>
@@ -53,13 +49,21 @@ const Index = () => {
             />
           </div>
 
+          {/* Book Count */}
+          <p className="text-muted-foreground text-sm mb-8 opacity-0 animate-fade-in" style={{ animationDelay: '250ms', animationFillMode: 'forwards' }}>
+            {bookCount} {activeFilter === "stories" ? "short stories" : "novels"}
+          </p>
+
           {/* Book Grid */}
           <BookGrid books={filteredBooks} />
 
-          {/* Footer info */}
+          {/* Footer */}
           <footer className="mt-20 pt-10 border-t border-border">
             <p className="text-muted-foreground text-sm">
-              Cette collection sera mise à jour avec la liste complète des romans Maigret.
+              Inspector Maigret is a fictional French detective created by writer Georges Simenon.
+            </p>
+            <p className="text-muted-foreground/60 text-xs mt-2">
+              © {new Date().getFullYear()} — A collection of Maigret novels
             </p>
           </footer>
         </div>
