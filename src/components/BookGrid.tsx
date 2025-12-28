@@ -1,15 +1,8 @@
 import BookCard from "./BookCard";
-
-interface Book {
-  id: string;
-  title: string;
-  year?: number;
-  fragmentCount?: number;
-  coverUrl?: string;
-}
+import type { MaigretBook } from "@/data/maigretBooks";
 
 interface BookGridProps {
-  books: Book[];
+  books: MaigretBook[];
 }
 
 const BookGrid = ({ books }: BookGridProps) => {
@@ -17,24 +10,21 @@ const BookGrid = ({ books }: BookGridProps) => {
     return (
       <div className="text-center py-20">
         <p className="text-muted-foreground font-display text-xl">
-          Aucun roman trouvé
-        </p>
-        <p className="text-muted-foreground/60 mt-2">
-          Les romans seront ajoutés prochainement
+          No books found
         </p>
       </div>
     );
   }
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-10 gap-y-12">
+    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-8 gap-y-10">
       {books.map((book, index) => (
         <BookCard
           key={book.id}
-          title={book.title}
+          titleEn={book.titleEn}
+          titleFr={book.titleFr}
           year={book.year}
-          fragmentCount={book.fragmentCount}
-          coverUrl={book.coverUrl}
+          publisher={book.publisher}
           index={index}
         />
       ))}

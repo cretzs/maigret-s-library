@@ -1,54 +1,47 @@
 interface BookCardProps {
-  title: string;
-  year?: number;
-  fragmentCount?: number;
-  coverUrl?: string;
+  titleEn: string;
+  titleFr: string;
+  year: number;
+  publisher?: string;
   index: number;
 }
 
-const BookCard = ({ title, year, fragmentCount, coverUrl, index }: BookCardProps) => {
+const BookCard = ({ titleEn, titleFr, year, publisher, index }: BookCardProps) => {
   return (
     <article 
-      className="book-card opacity-0 animate-fade-in-up cursor-pointer"
-      style={{ animationDelay: `${index * 50}ms`, animationFillMode: 'forwards' }}
+      className="book-card group cursor-pointer opacity-0 animate-fade-in-up"
+      style={{ animationDelay: `${Math.min(index * 30, 500)}ms`, animationFillMode: 'forwards' }}
     >
       <div className="flex gap-5">
-        {/* Book Cover */}
-        <div className="flex-shrink-0 w-32 lg:w-36">
-          <div className="book-cover aspect-[2/3] bg-card overflow-hidden">
-            {coverUrl ? (
-              <img 
-                src={coverUrl} 
-                alt={`${title} cover`}
-                className="w-full h-full object-cover"
-                loading="lazy"
-              />
-            ) : (
-              <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-secondary to-card">
-                <span className="font-display text-2xl text-muted-foreground/30">M</span>
-              </div>
-            )}
+        {/* Book Cover Placeholder */}
+        <div className="flex-shrink-0 w-28 lg:w-32">
+          <div className="book-cover aspect-[2/3] bg-gradient-to-br from-secondary via-card to-secondary/80 overflow-hidden flex items-center justify-center">
+            <span className="font-display text-3xl text-primary/40 group-hover:text-primary/60 transition-colors duration-300">
+              M
+            </span>
           </div>
         </div>
 
         {/* Book Info */}
         <div className="flex flex-col justify-center py-2">
-          <h2 className="font-display text-lg lg:text-xl font-medium text-book-title leading-tight mb-2">
-            {title}
+          <h2 className="font-display text-lg lg:text-xl font-medium text-book-title leading-tight mb-1 group-hover:text-primary transition-colors duration-300">
+            {titleEn}
           </h2>
-          <p className="text-sm uppercase tracking-wider text-book-author mb-4">
+          <p className="text-sm italic text-muted-foreground mb-2">
+            {titleFr}
+          </p>
+          <p className="text-sm uppercase tracking-wider text-book-author mb-2">
             Georges Simenon
           </p>
-          {year && (
-            <span className="text-xs text-muted-foreground mb-3">
-              {year}
-            </span>
-          )}
-          {fragmentCount && fragmentCount > 0 && (
-            <span className="fragment-badge self-start">
-              {fragmentCount} {fragmentCount === 1 ? 'fragment' : 'fragments'}
-            </span>
-          )}
+          <div className="flex items-center gap-3 text-xs text-muted-foreground">
+            <span>{year}</span>
+            {publisher && (
+              <>
+                <span className="text-border">•</span>
+                <span>{publisher}</span>
+              </>
+            )}
+          </div>
         </div>
       </div>
     </article>
