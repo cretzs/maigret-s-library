@@ -175,6 +175,16 @@ function loadBooksFromTS() {
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i].trim();
     
+    // One-line book object, e.g. { id: "s1", titleEn: "...", titleFr: "...", year: 1937 },
+    if (line.startsWith('{') && line.endsWith('}') || line.startsWith('{') && line.endsWith('},')) {
+      const id = line.match(/id:\s*"([^"]+)"/)?.[1];
+      const titleEn = line.match(/titleEn:\s*"([^"]+)"/)?.[1];
+      const titleFr = line.match(/titleFr:\s*"([^"]+)"/)?.[1];
+      const titleIt = line.match(/titleIt:\s*"([^"]+)"/)?.[1];
+      if (id && titleEn && titleFr) books.push({ id, titleEn, titleFr, titleIt });
+      continue;
+    }
+
     // Start of a book object
     if (line.startsWith('{') && !inBook) {
       currentBook = {};

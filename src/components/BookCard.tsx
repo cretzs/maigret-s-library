@@ -12,10 +12,11 @@ interface BookCardProps {
   index: number;
   coverImage?: string;
   rating?: number;
+  read?: boolean;
 }
 
-const BookCard = ({ id, titleEn, titleFr, titleIt, year, index, coverImage, rating }: BookCardProps) => {
-  const { locale } = useLocale();
+const BookCard = ({ id, titleEn, titleFr, titleIt, year, index, coverImage, rating, read }: BookCardProps) => {
+  const { locale, t } = useLocale();
   const displayTitle = locale === 'it' && titleIt ? titleIt : titleEn;
   const coverPath = coverImage || `/covers/${id}.jpg`;
   const [imageError, setImageError] = React.useState(false);
@@ -72,6 +73,11 @@ const BookCard = ({ id, titleEn, titleFr, titleIt, year, index, coverImage, rati
             </p>
             <div className="flex items-center gap-3 text-xs text-muted-foreground mb-2">
               <span itemProp="datePublished">{year}</span>
+              {read && (
+                <span className="rounded-full border border-primary/40 px-2 py-0.5 text-[10px] uppercase tracking-wider text-primary">
+                  {t('book.read')}
+                </span>
+              )}
             </div>
             <StarRating bookId={id} size="sm" showEmpty={false} defaultRating={rating} />
           </div>
