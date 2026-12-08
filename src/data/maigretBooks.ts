@@ -8,11 +8,13 @@ export interface MaigretBook {
   synopsisIt?: string;
   rating?: number;
   coverImage?: string; // Path to cover image in /public/covers/
+  read?: boolean; // Flagged as read by the owner
 }
 
 export const maigretBooks: MaigretBook[] = [
   { 
       id: "16", 
+      read: true,
       titleEn: "The Carter of 'La Providence'", 
       titleFr: "Le charretier de la «Providence»",
       titleIt: "Il cavallante della «Providence»",
@@ -22,6 +24,7 @@ export const maigretBooks: MaigretBook[] = [
     },
     { 
       id: "10", 
+      read: true,
       titleEn: "A Crime in Holland", 
       titleFr: "Un crime en Hollande",
       titleIt: "Un delitto in Olanda",
@@ -49,6 +52,7 @@ export const maigretBooks: MaigretBook[] = [
     },
     { 
       id: "17", 
+      read: true,
       titleEn: "The Grand Banks Café", 
       titleFr: "Au rendez-vous des Terre-Neuvas",
       titleIt: "All'insegna di Terranova",
@@ -58,6 +62,7 @@ export const maigretBooks: MaigretBook[] = [
     },
     { 
       id: "2", 
+      read: true,
       titleEn: "The Hanged Man of Saint-Pholien", 
       titleFr: "Le pendu de Saint-Pholien",
       titleIt: "L'impiccato di Saint-Pholien",
@@ -67,6 +72,7 @@ export const maigretBooks: MaigretBook[] = [
   },
   { 
     id: "5", 
+    read: true,
     titleEn: "A Harbor of Fog", 
     titleFr: "Le port des brumes",
     titleIt: "Il porto delle nebbie",
@@ -103,6 +109,7 @@ export const maigretBooks: MaigretBook[] = [
   },
   { 
     id: "14", 
+    read: true,
     titleEn: "Liberty Bar", 
     titleFr: "Liberty Bar",
     titleIt: "Liberty Bar",
@@ -113,6 +120,7 @@ export const maigretBooks: MaigretBook[] = [
   },
   { 
     id: "18", 
+    read: true,
     titleEn: "Lock No. 1", 
     titleFr: "L'écluse n.1",
     titleIt: "La chiusa n. 1",
@@ -194,6 +202,7 @@ export const maigretBooks: MaigretBook[] = [
   },
   { 
     id: "21", 
+    read: true,
     titleEn: "Maigret and the Hotel Majestic", 
     titleFr: "Les caves du Majestic",
     titleIt: "I sotterranei del Majestic",
@@ -266,6 +275,7 @@ export const maigretBooks: MaigretBook[] = [
   },
   { 
     id: "27", 
+    read: true,
     titleEn: "Maigret and the Strangled Stripper", 
     titleFr: "Maigret au «Picratt's»",
     titleIt: "Maigret al Picratt's",
@@ -320,6 +330,7 @@ export const maigretBooks: MaigretBook[] = [
   },
   { 
     id: "31", 
+    read: true,
     titleEn: "Maigret in Montmartre", 
     titleFr: "Maigret en meublé",
     titleIt: "Maigret e la camera in affitto",
@@ -347,6 +358,7 @@ export const maigretBooks: MaigretBook[] = [
     },
     { 
       id: "23", 
+      read: true,
       titleEn: "Maigret on Holiday", 
       titleFr: "Les vacances de Maigret",
       titleIt: "Le vacanze di Maigret",
@@ -492,6 +504,7 @@ export const maigretBooks: MaigretBook[] = [
     },
     { 
       id: "15", 
+      read: true,
       titleEn: "The Shadow Puppet", 
       titleFr: "L'ombre chinoise",
       titleIt: "L'ombra cinese",
@@ -501,6 +514,7 @@ export const maigretBooks: MaigretBook[] = [
     },
     { 
       id: "24", 
+      read: true,
       titleEn: "Signed, Picpus", 
       titleFr: "Signé Picpus",
       titleIt: "Firmato Picpus",
@@ -511,6 +525,7 @@ export const maigretBooks: MaigretBook[] = [
     },
     { 
       id: "9", 
+      read: true,
       titleEn: "The Two-Penny Bar", 
       titleFr: "La guinguette à deux sous",
       titleIt: "La balera da due soldi",
@@ -621,6 +636,7 @@ export const maigretBooks: MaigretBook[] = [
     },
     { 
       id: "71", 
+      read: true,
       titleEn: "Maigret and the Dead Girl", 
       titleFr: "La jeune fille morte",
       titleIt: "Maigret e la giovane morta",

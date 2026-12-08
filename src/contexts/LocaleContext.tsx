@@ -36,6 +36,7 @@ const translations: Record<Locale, Record<string, string>> = {
     'rating.enterKey': 'Enter admin key to rate books',
     'rating.unlock': 'Unlock',
     'rating.invalidKey': 'Invalid key',
+    'book.read': 'Read',
     
     // Footer
     'footer.description': 'Maigret is a fictional French detective created by writer Georges Simenon.',
@@ -70,6 +71,7 @@ const translations: Record<Locale, Record<string, string>> = {
     'rating.enterKey': 'Inserisci la chiave admin per valutare i libri',
     'rating.unlock': 'Sblocca',
     'rating.invalidKey': 'Chiave non valida',
+    'book.read': 'Letto',
     
     // Footer
     'footer.description': 'Maigret è un detective immaginario francese creato dallo scrittore Georges Simenon.',

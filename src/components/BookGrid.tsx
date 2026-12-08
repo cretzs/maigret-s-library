@@ -29,6 +29,7 @@ const BookGrid = ({ books }: BookGridProps) => {
           index={index}
           coverImage={book.coverImage}
           rating={book.rating}
+          read={book.read}
         />
       ))}
     </div>
