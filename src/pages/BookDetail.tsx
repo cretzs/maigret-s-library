@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
-import { maigretBooks, maigretShortStories } from '@/data/maigretBooks';
+import { maigretBooks } from '@/data/maigretBooks';
 import { useLocale } from '@/contexts/LocaleContext';
 import StarRating from '@/components/StarRating';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
@@ -13,7 +13,7 @@ const BookDetail = () => {
   const [imageLoading, setImageLoading] = useState(true);
 
   // Find the book in both lists
-  const book = [...maigretBooks, ...maigretShortStories].find(b => b.id === id);
+  const book = maigretBooks.find(b => b.id === id);
 
   // Update document title and meta tags for SEO
   useEffect(() => {
@@ -141,7 +141,7 @@ const BookDetail = () => {
                       </span>
                     )}
                     <img 
-                      data-src={book.coverImage || `/covers/${book.id}.jpg`}
+                      data-src={`/covers/${book.id}.jpg`}
                       alt={`${title} by Georges Simenon - Book cover`}
                       title={`${title} (${book.year})`}
                       className={`lazyload w-full h-full object-cover ${imageLoading ? 'opacity-0' : 'opacity-100'} transition-opacity duration-300`}

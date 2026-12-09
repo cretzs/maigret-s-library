@@ -24,7 +24,6 @@ npm run download-covers
 ## Output
 
 - Covers are saved as `{id}.jpg` in `public/covers/`
-- A `mapping.json` file is generated with all successful downloads
 - Progress is shown in the console
 
 ## Manual Covers

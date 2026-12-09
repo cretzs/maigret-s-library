@@ -10,15 +10,14 @@ interface BookCardProps {
   titleIt?: string;
   year: number;
   index: number;
-  coverImage?: string;
   rating?: number;
   read?: boolean;
 }
 
-const BookCard = ({ id, titleEn, titleFr, titleIt, year, index, coverImage, rating, read }: BookCardProps) => {
+const BookCard = ({ id, titleEn, titleFr, titleIt, year, index, rating, read }: BookCardProps) => {
   const { locale, t } = useLocale();
   const displayTitle = locale === 'it' && titleIt ? titleIt : titleEn;
-  const coverPath = coverImage || `/covers/${id}.jpg`;
+  const coverPath = `/covers/${id}.jpg`;
   const [imageError, setImageError] = React.useState(false);
   const [imageLoading, setImageLoading] = React.useState(true);
 
