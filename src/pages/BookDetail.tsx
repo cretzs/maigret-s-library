@@ -141,11 +141,10 @@ const BookDetail = () => {
                       </span>
                     )}
                     <img 
-                      data-src={`/covers/${book.id}.jpg`}
+                      src={`/covers/${book.id}.jpg`}
                       alt={`${title} by Georges Simenon - Book cover`}
                       title={`${title} (${book.year})`}
-                      className={`lazyload w-full h-full object-cover ${imageLoading ? 'opacity-0' : 'opacity-100'} transition-opacity duration-300`}
-                      loading="lazy"
+                      className={`w-full h-full object-cover ${imageLoading ? 'opacity-0' : 'opacity-100'} transition-opacity duration-300`}
                       onLoad={() => setImageLoading(false)}
                       onError={() => {
                         setImageError(true);

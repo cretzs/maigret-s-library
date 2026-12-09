@@ -40,11 +40,11 @@ const BookCard = ({ id, titleEn, titleFr, titleIt, year, index, rating, read }: 
                     </span>
                   )}
                   <img 
-                    data-src={coverPath}
+                    loading="lazy"
+                    src={coverPath}
                     alt={`${displayTitle} by Georges Simenon - Book cover`}
                     title={`${displayTitle} (${year})`}
-                    className={`lazyload w-full h-full object-cover ${imageLoading ? 'opacity-0' : 'opacity-100'} transition-opacity duration-300`}
-                    loading="lazy"
+                    className={`w-full h-full object-cover ${imageLoading ? 'opacity-0' : 'opacity-100'} transition-opacity duration-300`}
                     onLoad={() => setImageLoading(false)}
                     onError={() => {
                       setImageError(true);
