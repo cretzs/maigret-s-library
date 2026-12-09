@@ -184,6 +184,9 @@ const BookDetail = () => {
               
               <div className="flex items-center gap-4 text-sm text-muted-foreground mb-6">
                 <span>{t('book.publishedIn')} {book.year}</span>
+                <span className="rounded-full border border-border px-2 py-0.5 text-xs uppercase tracking-wider">
+                  {book.type === 'short' ? t('book.shortStory') : t('book.novel')}
+                </span>
                 {book.read && (
                   <span className="rounded-full border border-primary/40 px-2 py-0.5 text-xs uppercase tracking-wider text-primary">
                     {t('book.read')}
