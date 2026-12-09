@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useLocale } from '@/contexts/LocaleContext';
 import StarRating from './StarRating';
+import { publicReviews } from '@/data/publicReviews';
 
 interface BookCardProps {
   id: string;
@@ -12,12 +13,14 @@ interface BookCardProps {
   index: number;
   rating?: number;
   read?: boolean;
+  type?: 'short';
 }
 
-const BookCard = ({ id, titleEn, titleFr, titleIt, year, index, rating, read }: BookCardProps) => {
+const BookCard = ({ id, titleEn, titleFr, titleIt, year, index, rating, read, type }: BookCardProps) => {
   const { locale, t } = useLocale();
   const displayTitle = locale === 'it' && titleIt ? titleIt : titleEn;
   const coverPath = `/covers/${id}.jpg`;
+  const publicScore = publicReviews[id]?.score;
   const [imageError, setImageError] = React.useState(false);
   const [imageLoading, setImageLoading] = React.useState(true);
 
@@ -72,12 +75,20 @@ const BookCard = ({ id, titleEn, titleFr, titleIt, year, index, rating, read }: 
             </p>
             <div className="flex items-center gap-3 text-xs text-muted-foreground mb-2">
               <span itemProp="datePublished">{year}</span>
+              <span className="rounded-full border border-border px-2 py-0.5 text-[10px] uppercase tracking-wider">
+                {type === 'short' ? t('book.shortStory') : t('book.novel')}
+              </span>
               {read && (
                 <span className="rounded-full border border-primary/40 px-2 py-0.5 text-[10px] uppercase tracking-wider text-primary">
                   {t('book.read')}
                 </span>
               )}
             </div>
+            {publicScore && (
+              <p className="text-xs text-muted-foreground mb-2">
+                {t('public.score')}: <span className="text-primary">{publicScore.toFixed(2)}</span> / 5
+              </p>
+            )}
             <StarRating bookId={id} size="sm" showEmpty={false} defaultRating={rating} />
           </div>
         </div>
