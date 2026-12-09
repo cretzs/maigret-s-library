@@ -4,7 +4,7 @@ import FilterTabs from "@/components/FilterTabs";
 import BookGrid from "@/components/BookGrid";
 import TipButton from "@/components/TipButton";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
-import { maigretBooks, maigretShortStories } from "@/data/maigretBooks";
+import { maigretBooks } from "@/data/maigretBooks";
 import { useLocale } from "@/contexts/LocaleContext";
 import { useRating } from "@/contexts/RatingContext";
 
@@ -15,10 +15,10 @@ const Index = () => {
 
   const filteredBooks = useMemo(() => {
     if (activeFilter === "stories") {
-      return maigretShortStories;
+      return maigretBooks.filter(book => book.type === "short");
     }
 
-    let books = maigretBooks;
+    let books = maigretBooks.filter(book => book.type !== "short");
 
     if (activeFilter === "1930s") {
       books = books.filter(book => book.year >= 1930 && book.year < 1940);
@@ -54,9 +54,9 @@ const Index = () => {
   }, [activeFilter, getRating]);
 
   const bookCount = activeFilter === "stories" 
-    ? maigretShortStories.length 
+    ? maigretBooks.filter(book => book.type === "short").length 
     : activeFilter === "all" 
-      ? maigretBooks.length 
+      ? maigretBooks.filter(book => book.type !== "short").length 
       : filteredBooks.length;
 
   return (

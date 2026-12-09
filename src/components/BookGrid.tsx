@@ -27,7 +27,6 @@ const BookGrid = ({ books }: BookGridProps) => {
           titleIt={book.titleIt}
           year={book.year}
           index={index}
-          coverImage={book.coverImage}
           rating={book.rating}
           read={book.read}
         />

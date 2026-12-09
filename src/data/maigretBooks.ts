@@ -7,8 +7,8 @@ export interface MaigretBook {
   synopsisEn?: string;
   synopsisIt?: string;
   rating?: number;
-  coverImage?: string; // Path to cover image in /public/covers/
   read?: boolean; // Flagged as read by the owner
+  type?: 'short'; // Omitted for novels
 }
 
 export const maigretBooks: MaigretBook[] = [
@@ -669,22 +669,20 @@ export const maigretBooks: MaigretBook[] = [
       titleFr: "Les vieillards",
       titleIt: "Maigret e i vecchi",
       year: 1960,
-    }
+    },
+  { id: "s1", titleEn: "The Barge of the Two Hanged Men", titleFr: "La péniche aux deux pendus", titleIt: "La chiatta dei due impiccati", year: 1937, type: "short" },
+  { id: "s2", titleEn: "The Boulevard Beaumarchais Case", titleFr: "L'affaire du boulevard Beaumarchais", titleIt: "Il caso di boulevard Beaumarchais", year: 1937, type: "short" },
+  { id: "s3", titleEn: "The Open Window", titleFr: "La fenêtre ouverte", titleIt: "La finestra aperta", year: 1937, type: "short" },
+  { id: "s4", titleEn: "Monsieur Monday", titleFr: "Monsieur Lundi", titleIt: "Il signor Lunedì", year: 1937, type: "short" },
+  { id: "s5", titleEn: "Jeumont, 51 Minutes Stop!", titleFr: "Jeumont, 51 minutes d'arrêt!", titleIt: "Jeumont, 51 minuti d'arresto!", year: 1937, type: "short" },
+  { id: "s6", titleEn: "Death Penalty", titleFr: "Peine de mort", titleIt: "Pena di morte", year: 1937, type: "short" },
+  { id: "s7", titleEn: "Candle Tears", titleFr: "Les larmes de bougie", titleIt: "Lacrime di candela", year: 1937, type: "short" },
+  { id: "s8", titleEn: "Rue Pigalle", titleFr: "Rue Pigalle", titleIt: "Rue Pigalle", year: 1937, type: "short" },
+  { id: "s9", titleEn: "A Maigret Error", titleFr: "Un erreur de Maigret", titleIt: "Un errore di Maigret", year: 1937, type: "short" },
+  { id: "s10", titleEn: "Madame Maigret's Lover", titleFr: "L'amoureux de Madame Maigret", titleIt: "L'innamorato della signora Maigret", year: 1938, type: "short" },
+  { id: "s11", titleEn: "The Old Lady of Bayeux", titleFr: "La vieille dame de Bayeux", titleIt: "La vecchia signora di Bayeux", year: 1938, type: "short" },
+  { id: "s12", titleEn: "The Inn of the Drowned", titleFr: "L'auberge aux noyés", titleIt: "La locanda degli annegati", year: 1938, type: "short" },
+  { id: "s13", titleEn: "Stan the Killer", titleFr: "Stan le tueur", titleIt: "Stan l'assassino", year: 1938, type: "short" },
 ];
 
-// Short stories collections
-export const maigretShortStories: MaigretBook[] = [
-  { id: "s1", titleEn: "The Barge of the Two Hanged Men", titleFr: "La péniche aux deux pendus", titleIt: "La chiatta dei due impiccati", year: 1937 },
-  { id: "s2", titleEn: "The Boulevard Beaumarchais Case", titleFr: "L'affaire du boulevard Beaumarchais", titleIt: "Il caso di boulevard Beaumarchais", year: 1937 },
-  { id: "s3", titleEn: "The Open Window", titleFr: "La fenêtre ouverte", titleIt: "La finestra aperta", year: 1937 },
-  { id: "s4", titleEn: "Monsieur Monday", titleFr: "Monsieur Lundi", titleIt: "Il signor Lunedì", year: 1937 },
-  { id: "s5", titleEn: "Jeumont, 51 Minutes Stop!", titleFr: "Jeumont, 51 minutes d'arrêt!", titleIt: "Jeumont, 51 minuti d'arresto!", year: 1937 },
-  { id: "s6", titleEn: "Death Penalty", titleFr: "Peine de mort", titleIt: "Pena di morte", year: 1937 },
-  { id: "s7", titleEn: "Candle Tears", titleFr: "Les larmes de bougie", titleIt: "Lacrime di candela", year: 1937 },
-  { id: "s8", titleEn: "Rue Pigalle", titleFr: "Rue Pigalle", titleIt: "Rue Pigalle", year: 1937 },
-  { id: "s9", titleEn: "A Maigret Error", titleFr: "Un erreur de Maigret", titleIt: "Un errore di Maigret", year: 1937 },
-  { id: "s10", titleEn: "Madame Maigret's Lover", titleFr: "L'amoureux de Madame Maigret", titleIt: "L'innamorato della signora Maigret", year: 1938 },
-  { id: "s11", titleEn: "The Old Lady of Bayeux", titleFr: "La vieille dame de Bayeux", titleIt: "La vecchia signora di Bayeux", year: 1938 },
-  { id: "s12", titleEn: "The Inn of the Drowned", titleFr: "L'auberge aux noyés", titleIt: "La locanda degli annegati", year: 1938 },
-  { id: "s13", titleEn: "Stan the Killer", titleFr: "Stan le tueur", titleIt: "Stan l'assassino", year: 1938 },
-];
+
