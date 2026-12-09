@@ -4,6 +4,7 @@ import { ArrowLeft } from 'lucide-react';
 import { maigretBooks } from '@/data/maigretBooks';
 import { useLocale } from '@/contexts/LocaleContext';
 import StarRating from '@/components/StarRating';
+import { publicReviews } from '@/data/publicReviews';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 
 const BookDetail = () => {
@@ -14,6 +15,7 @@ const BookDetail = () => {
 
   // Find the book in both lists
   const book = maigretBooks.find(b => b.id === id);
+  const publicReview = id ? publicReviews[id] : undefined;
 
   // Update document title and meta tags for SEO
   useEffect(() => {
@@ -194,6 +196,24 @@ const BookDetail = () => {
                 <p className="text-sm text-muted-foreground mb-2">{t('rating.title')}</p>
                 <StarRating bookId={book.id} size="lg" defaultRating={book.rating} />
               </div>
+
+              {/* Public score and review */}
+              {publicReview?.score && (
+                <div className="mb-4">
+                  <p className="text-sm text-muted-foreground mb-1">{t('public.score')}</p>
+                  <p className="text-foreground">
+                    <span className="text-2xl text-primary">{publicReview.score.toFixed(2)}</span> / 5
+                  </p>
+                  <a href={publicReview.scoreUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground underline hover:text-foreground">
+                    {publicReview.ratings?.toLocaleString(locale)} {t('public.ratings')}
+                  </a>
+                </div>
+              )}
+              {publicReview?.reviewUrl && (
+                <a href={publicReview.reviewUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-primary underline hover:text-primary/80">
+                  {t('public.review')}
+                </a>
+              )}
             </div>
           </div>
 

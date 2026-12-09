@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useLocale } from '@/contexts/LocaleContext';
 import StarRating from './StarRating';
+import { publicReviews } from '@/data/publicReviews';
 
 interface BookCardProps {
   id: string;
@@ -18,6 +19,7 @@ const BookCard = ({ id, titleEn, titleFr, titleIt, year, index, rating, read }: 
   const { locale, t } = useLocale();
   const displayTitle = locale === 'it' && titleIt ? titleIt : titleEn;
   const coverPath = `/covers/${id}.jpg`;
+  const publicScore = publicReviews[id]?.score;
   const [imageError, setImageError] = React.useState(false);
   const [imageLoading, setImageLoading] = React.useState(true);
 
@@ -78,6 +80,11 @@ const BookCard = ({ id, titleEn, titleFr, titleIt, year, index, rating, read }: 
                 </span>
               )}
             </div>
+            {publicScore && (
+              <p className="text-xs text-muted-foreground mb-2">
+                {t('public.score')}: <span className="text-primary">{publicScore.toFixed(2)}</span> / 5
+              </p>
+            )}
             <StarRating bookId={id} size="sm" showEmpty={false} defaultRating={rating} />
           </div>
         </div>

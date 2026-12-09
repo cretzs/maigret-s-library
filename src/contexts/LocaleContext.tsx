@@ -37,6 +37,9 @@ const translations: Record<Locale, Record<string, string>> = {
     'rating.unlock': 'Unlock',
     'rating.invalidKey': 'Invalid key',
     'book.read': 'Read',
+    'public.score': 'Public score',
+    'public.ratings': 'ratings on Goodreads',
+    'public.review': 'Read a review on A Crime is Afoot',
     
     // Footer
     'footer.description': 'Maigret is a fictional French detective created by writer Georges Simenon.',
@@ -72,6 +75,9 @@ const translations: Record<Locale, Record<string, string>> = {
     'rating.unlock': 'Sblocca',
     'rating.invalidKey': 'Chiave non valida',
     'book.read': 'Letto',
+    'public.score': 'Voto del pubblico',
+    'public.ratings': 'voti su Goodreads',
+    'public.review': 'Leggi una recensione su A Crime is Afoot (in inglese)',
     
     // Footer
     'footer.description': 'Maigret è un detective immaginario francese creato dallo scrittore Georges Simenon.',
