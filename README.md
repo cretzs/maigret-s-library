@@ -23,7 +23,6 @@ This project showcases the complete works of Georges Simenon's legendary detecti
 - **Tailwind CSS** - Styling
 - **shadcn/ui** - UI components
 - **React Router** - Navigation
-- **lazysizes** - Image lazy loading
 
 ## Getting Started
 
