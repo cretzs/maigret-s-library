@@ -1,9 +1,6 @@
 User-agent: *
 Allow: /
 
-# Sitemap
-Sitemap: https://maigret-library.com/sitemap.xml
-
 # Crawl-delay
 Crawl-delay: 1
 

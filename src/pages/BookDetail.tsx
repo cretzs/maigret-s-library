@@ -7,6 +7,8 @@ import StarRating from '@/components/StarRating';
 import { publicReviews } from '@/data/publicReviews';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 
+const SITE_URL = 'https://maigret-s-library.vercel.app';
+
 const BookDetail = () => {
   const { id } = useParams<{ id: string }>();
   const { locale, t } = useLocale();
@@ -47,10 +49,10 @@ const BookDetail = () => {
       }
       
       const ogUrl = document.querySelector('meta[property="og:url"]');
-      if (ogUrl) ogUrl.setAttribute('content', `https://maigret-library.com/book/${id}`);
+      if (ogUrl) ogUrl.setAttribute('content', `${SITE_URL}/book/${id}`);
       
       const ogImage = document.querySelector('meta[property="og:image"]');
-      if (ogImage) ogImage.setAttribute('content', `https://maigret-library.com/covers/${id}.jpg`);
+      if (ogImage) ogImage.setAttribute('content', `${SITE_URL}/covers/${id}.jpg`);
       
       // Add structured data for the book
       const structuredData = {
@@ -69,13 +71,13 @@ const BookDetail = () => {
           "name": "Various Publishers"
         },
         "description": synopsis || `${title} by Georges Simenon`,
-        "image": `https://maigret-library.com/covers/${id}.jpg`,
+        "image": `${SITE_URL}/covers/${id}.jpg`,
         "inLanguage": ["fr", "en", "it"],
         "isPartOf": {
           "@type": "BookSeries",
           "name": "Maigret"
         },
-        "url": `https://maigret-library.com/book/${id}`
+        "url": `${SITE_URL}/book/${id}`
       };
       
       // Remove existing structured data script if any
