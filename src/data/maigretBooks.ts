@@ -431,6 +431,7 @@ export const maigretBooks: MaigretBook[] = [
     },
     { 
       id: "35", 
+      read: true,
       titleEn: "Maigret's Revolver", 
       titleFr: "Le revolver de Maigret",
       titleIt: "La rivoltella di Maigret",
@@ -476,6 +477,7 @@ export const maigretBooks: MaigretBook[] = [
     },
     { 
       id: "1", 
+      read: true,
       titleEn: "Pietr the Latvian", 
       titleFr: "Pietr-le-Letton",
       titleIt: "Pietr il Lettone",
@@ -527,6 +529,7 @@ export const maigretBooks: MaigretBook[] = [
     },
     { 
       id: "6", 
+      read: true,
       titleEn: "The Yellow Dog", 
       titleFr: "Le chien jaune",
       titleIt: "Il cane giallo",
@@ -593,6 +596,7 @@ export const maigretBooks: MaigretBook[] = [
     },
     { 
       id: "72", 
+      read: true,
       titleEn: "Maigret and the Headless Corpse", 
       titleFr: "Maigret et le corps sans tête",
       titleIt: "Maigret e il corpo senza testa",
