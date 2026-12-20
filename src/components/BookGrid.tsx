@@ -29,6 +29,7 @@ const BookGrid = ({ books }: BookGridProps) => {
           index={index}
           rating={book.rating}
           read={book.read}
+          reading={book.reading}
           type={book.type}
         />
       ))}

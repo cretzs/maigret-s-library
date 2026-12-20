@@ -8,6 +8,7 @@ export interface MaigretBook {
   synopsisIt?: string;
   rating?: number;
   read?: boolean; // Flagged as read by the owner
+  reading?: boolean; // Currently being read by the owner
   type?: 'short'; // Omitted for novels
 }
 
@@ -34,6 +35,7 @@ export const maigretBooks: MaigretBook[] = [
   },
   { 
     id: "3", 
+    reading: true,
     titleEn: "The Dancer at the Gai-Moulin", 
     titleFr: "La danseuse du Gai-Moulin",
     titleIt: "La ballerina del Gai-Moulin",
@@ -43,6 +45,7 @@ export const maigretBooks: MaigretBook[] = [
     },
     { 
       id: "13", 
+      reading: true,
       titleEn: "The Flemish House", 
       titleFr: "Chez les Flamands",
       titleIt: "La casa dei Fiamminghi",
@@ -100,6 +103,7 @@ export const maigretBooks: MaigretBook[] = [
     },
     { 
       id: "4", 
+      reading: true,
       titleEn: "The Late Monsieur Gallet", 
       titleFr: "Monsieur Gallet, décédé",
       titleIt: "Il defunto signor Gallet",
@@ -148,6 +152,7 @@ export const maigretBooks: MaigretBook[] = [
   },
   { 
     id: "20", 
+    reading: true,
     titleEn: "Maigret", 
     titleFr: "Maigret",
     titleIt: "Maigret",

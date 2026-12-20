@@ -13,10 +13,11 @@ interface BookCardProps {
   index: number;
   rating?: number;
   read?: boolean;
+  reading?: boolean;
   type?: 'short';
 }
 
-const BookCard = ({ id, titleEn, titleFr, titleIt, year, index, rating, read, type }: BookCardProps) => {
+const BookCard = ({ id, titleEn, titleFr, titleIt, year, index, rating, read, reading, type }: BookCardProps) => {
   const { locale, t } = useLocale();
   const displayTitle = locale === 'it' && titleIt ? titleIt : titleEn;
   const coverPath = `/covers/${id}.jpg`;
@@ -81,6 +82,11 @@ const BookCard = ({ id, titleEn, titleFr, titleIt, year, index, rating, read, ty
               {read && (
                 <span className="rounded-full border border-primary/40 px-2 py-0.5 text-[10px] uppercase tracking-wider text-primary">
                   {t('book.read')}
+                </span>
+              )}
+              {reading && (
+                <span className="rounded-full border border-primary bg-primary px-2 py-0.5 text-[10px] uppercase tracking-wider text-primary-foreground">
+                  {t('book.reading')}
                 </span>
               )}
             </div>
