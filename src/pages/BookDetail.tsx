@@ -194,6 +194,11 @@ const BookDetail = () => {
                     {t('book.read')}
                   </span>
                 )}
+                {book.reading && (
+                  <span className="rounded-full border border-primary bg-primary px-2 py-0.5 text-xs uppercase tracking-wider text-primary-foreground">
+                    {t('book.reading')}
+                  </span>
+                )}
               </div>
 
               {/* Rating */}
