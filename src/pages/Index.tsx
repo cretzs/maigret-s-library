@@ -6,12 +6,10 @@ import TipButton from "@/components/TipButton";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { maigretBooks } from "@/data/maigretBooks";
 import { useLocale } from "@/contexts/LocaleContext";
-import { useRating } from "@/contexts/RatingContext";
 
 const Index = () => {
   const [activeFilter, setActiveFilter] = useState("all");
   const { t } = useLocale();
-  const { getRating } = useRating();
 
   const filteredBooks = useMemo(() => {
     if (activeFilter === "stories") {
@@ -32,26 +30,8 @@ const Index = () => {
       books = books.filter(book => book.year >= 1970 && book.year < 1980);
     }
 
-    // Sort books by rating (highest first), then alphabetically for books without rating
-    return [...books].sort((a, b) => {
-      const ratingA = getRating(a.id, a.rating);
-      const ratingB = getRating(b.id, b.rating);
-      
-      // If both have ratings, sort by rating (highest first)
-      if (ratingA > 0 && ratingB > 0) {
-        return ratingB - ratingA;
-      }
-      
-      // If only one has rating, it comes first
-      if (ratingA > 0 && ratingB === 0) return -1;
-      if (ratingA === 0 && ratingB > 0) return 1;
-      
-      // If neither has rating, sort alphabetically
-      const titleA = a.titleEn.toLowerCase().replace(/^(the|a|an)\s+/i, '');
-      const titleB = b.titleEn.toLowerCase().replace(/^(the|a|an)\s+/i, '');
-      return titleA.localeCompare(titleB);
-    });
-  }, [activeFilter, getRating]);
+    return books;
+  }, [activeFilter]);
 
   const bookCount = activeFilter === "stories" 
     ? maigretBooks.filter(book => book.type === "short").length 
